@@ -1,0 +1,110 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+
+main { flex: 1; }
+
+/* Header and navigation */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
+  background: #102a43;
+}
+header a { color: #fff; text-decoration: none; }
+.logo { font-size: 1.3rem; font-weight: bold; }
+nav a { margin-left: 24px; }
+nav a:hover, nav a.active { color: #0ee62b; }
+#menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Home page with your photo as the background */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 8%;
+  color: #fff;
+  /* The dark layer keeps the text readable over the photo */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+              url("Image/DDDD.JPG") center top / cover no-repeat #243b53;
+}
+.home h1 { font-size: 2.5rem; }
+
+/* Other pages */
+section { max-width: 1000px; margin: 0 auto; padding: 50px 8%; }
+h1, h2 { margin-bottom: 20px; }
+section h1, section h2 { color: #102a43; }
+ul { margin-top: 15px; list-style: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card {
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-5px); }
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  background: #f0b429;
+  color: #102a43;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #de911d; }
+
+/* Contact form */
+form { display: flex; flex-direction: column; max-width: 500px; }
+label { margin: 10px 0 4px; }
+input, textarea {
+  padding: 10px;
+  border: 1px solid #bcccdc;
+  border-radius: 6px;
+  font: inherit;
+}
+#form-status { margin-top: 12px; }
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+  background: #05ee6e;
+}
+
+/* Phones */
+@media (max-width: 650px) {
+  #menu-btn { display: block; }
+  nav { display: none; width: 100%; }
+  nav.open { display: flex; flex-direction: column; }
+  nav a { margin: 0; padding: 10px 0; }
+}
